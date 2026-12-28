@@ -1,0 +1,47 @@
+/* ══ Currículo como datos (modo asignatura de Forja). Otra universidad adapta la app cambiando ESTE fichero y labs.js, no el código.
+   Fuente: ficha UMH 8789, curso 2026-27. Los objetivos con literal:true se copian de la guía en español tal como están; inglés y portugués, traducción propia.
+   La guía lista una sola unidad («Deontología y Legislación Médica»), y su descripción la estructura en tres partes: son los tres temas de la app (texto literal).
+   Medibles, textos y retos son PROPUESTAS pendientes de revisión por el profesorado. ══ */
+const CURSO = {codigo: '8789', ects: 3, horas: 75, sede: 'UMH · Facultad de Medicina', semestre: null, anio: 1,
+  titulo: {es: 'Deontología y legislación en la práctica médica', en: 'Deontology and legislation in medical practice', pt: 'Deontologia e legislação na prática médica'},
+  /* evaluación según la guía: examen tipo test en línea (5 opciones, una cierta, factor de corrección 0,25) y/o trabajos sobre el contenido teórico, con nota ponderada si hay ambos (la guía no da los pesos) */
+  evaluacion: {test: null, trabajos: null, opciones: 5, penal: 0.25}};
+const _ra = (id, es, en, pt, mes, men, mpt) => ({id, literal: true, fuente: 'UMH 8789', txt: {es, en, pt}, medible: {es: mes, en: men, pt: mpt}});
+const RA = [
+  _ra('Obj. 1', 'Conocer  los principios, valores y legalidad vigentes, que le permitan  desarrollar aptitudes y actitudes con las que afrontar los problemas legales y lo dilemas éticos de su actividad profesional.', 'To know the principles, values and current law that allow them to develop the skills and attitudes to face the legal problems and ethical dilemmas of their professional activity.', 'Conhecer os princípios, valores e legalidade vigentes que lhe permitam desenvolver aptidões e atitudes para enfrentar os problemas legais e os dilemas éticos da sua atividade profissional.',
+    'Identificar el principio bioético en juego, quién consiente y cómo, cuándo cede el secreto, cómo se conserva y se accede a la historia clínica, qué responsabilidad hay y cuándo se aplican unas instrucciones previas.', 'Identify the bioethical principle at stake, who consents and how, when confidentiality yields, how the medical record is kept and accessed, which liability applies and when advance directives apply.', 'Identificar o princípio bioético em jogo, quem consente e como, quando cede o sigilo, como se conserva e se acede à história clínica, que responsabilidade existe e quando se aplicam instruções prévias.'),
+  _ra('Obj. 2', 'Conocer los problemas relacionados con los malos tratos en el ámbito de la familia y aprenda a diagnosticarlos y su marco de actuación.', 'To know the problems related to abuse within the family and learn to diagnose them and the framework for action.', 'Conhecer os problemas relacionados com os maus-tratos no âmbito da família e aprender a diagnosticá-los e o seu quadro de atuação.',
+    'Reconocer los indicadores de cada tipo de maltrato infantil y ordenar la actuación del médico ante el maltrato y la violencia de género o sexual.', 'Recognise the indicators of each type of child abuse and order the doctor’s action in abuse and gender-based or sexual violence.', 'Reconhecer os indicadores de cada tipo de maus-tratos infantis e ordenar a atuação do médico perante os maus-tratos e a violência de género ou sexual.')
+];
+/* temas: las tres partes que describe la guía (texto literal de la descripción) */
+const _tm = (id, es, en, pt) => ({id, mod: id[0], t: {es, en, pt}});
+const TEMAS = [
+  _tm('1.1', 'I. Introducción y conceptos generales', 'I. Introduction and general concepts', 'I. Introdução e conceitos gerais'),
+  _tm('2.1', 'II. Ejercicio Profesional', 'II. Professional practice', 'II. Exercício profissional'),
+  _tm('3.1', 'III. Conflictos médico legales y actuación judicial', 'III. Medico-legal conflicts and judicial action', 'III. Conflitos médico-legais e atuação judicial')
+];
+const _mi = (id, hub, ico, c, temas, t, d) => ({id, hub, ico, c, temas, t, d});
+const MISIONES = [
+  _mi('bioetica', 'Bioética', 'scale', '#BD2A34', ['1.1'], {es: 'Los cuatro principios de la bioética', en: 'The four principles of bioethics', pt: 'Os quatro princípios da bioética'}, {es: 'Elige un dilema y mira qué principio está en juego.', en: 'Choose a dilemma and see which principle is at stake.', pt: 'Escolha um dilema e veja que princípio está em jogo.'}),
+  _mi('consentimiento', 'Consentimiento', 'doc', '#1D6A9C', ['2.1'], {es: 'Consentimiento informado: quién y cómo', en: 'Informed consent: who and how', pt: 'Consentimento informado: quem e como'}, {es: 'Cambia la edad, la capacidad y el riesgo y mira quién consiente según la Ley 41/2002.', en: 'Change age, capacity and risk and see who consents under Law 41/2002.', pt: 'Mude a idade, a capacidade e o risco e veja quem consente segundo a Lei 41/2002.'}),
+  _mi('secreto', 'Secreto', 'key', '#2B7157', ['2.1'], {es: 'Secreto profesional y sus excepciones', en: 'Professional confidentiality and its exceptions', pt: 'Sigilo profissional e as suas exceções'}, {es: 'Elige una situación y mira si hay que guardar el secreto, si se debe revelar o si se puede.', en: 'Choose a situation and see whether confidentiality must be kept, must be broken or may be broken.', pt: 'Escolha uma situação e veja se é preciso guardar sigilo, se se deve revelar ou se se pode.'}),
+  _mi('historia', 'Historia clínica', 'folder', '#6A4C93', ['2.1'], {es: 'Historia clínica: acceso y conservación', en: 'Medical record: access and retention', pt: 'História clínica: acesso e conservação'}, {es: 'Cambia los años desde el alta y mira si hay que conservarla; elige quién pide acceso y mira qué puede ver.', en: 'Change years since discharge and see whether it must be kept; choose who requests access and see what they may see.', pt: 'Mude os anos desde a alta e veja se é preciso conservá-la; escolha quem pede acesso e veja o que pode ver.'}),
+  _mi('responsabilidad', 'Responsabilidad', 'shield', '#A66A00', ['2.1'], {es: 'Responsabilidad profesional', en: 'Professional liability', pt: 'Responsabilidade profissional'}, {es: 'Elige un caso y mira qué tipo de responsabilidad se exige y ante quién.', en: 'Choose a case and see which kind of liability applies and before whom.', pt: 'Escolha um caso e veja que tipo de responsabilidade se exige e perante quem.'}),
+  _mi('instrucciones', 'Instrucciones previas', 'form', '#34457F', ['2.1'], {es: 'Instrucciones previas', en: 'Advance directives', pt: 'Instruções prévias'}, {es: 'Elige una instrucción y mira si se aplica o por qué no.', en: 'Choose an instruction and see whether it applies or why not.', pt: 'Escolha uma instrução e veja se se aplica ou porque não.'}),
+  _mi('maltrato', 'Maltrato infantil', 'eye', '#4A4345', ['3.1'], {es: 'Maltrato infantil: indicadores y actuación', en: 'Child abuse: indicators and action', pt: 'Maus-tratos infantis: indicadores e atuação'}, {es: 'Elige un indicador y mira qué tipo de maltrato sugiere.', en: 'Choose an indicator and see which type of abuse it suggests.', pt: 'Escolha um indicador e veja que tipo de maus-tratos sugere.'}),
+  _mi('violencia', 'Violencia', 'hand', '#8A4B2A', ['3.1'], {es: 'Violencia de género y sexual: actuación del médico', en: 'Gender-based and sexual violence: the doctor’s action', pt: 'Violência de género e sexual: atuação do médico'}, {es: 'Elige una situación en urgencias y mira qué toca hacer.', en: 'Choose a situation in the emergency department and see what must be done.', pt: 'Escolha uma situação na urgência e veja o que é preciso fazer.'})
+];
+const REFS = [
+  {k: 'guia', txt: 'Universidad Miguel Hernández de Elche. Guía docente de la asignatura 8789, curso 2026-27. https://www.umh.es/contenido/Estudios/:asi_m_8789/datos_es.html'},
+  {k: 'ley41', txt: 'Ley 41/2002, de 14 de noviembre, básica reguladora de la autonomía del paciente y de derechos y obligaciones en materia de información y documentación clínica (arts. 8-11 y 14-18; art. 9 modificado por la Ley 26/2015).'},
+  {k: 'cdm', txt: 'Organización Médica Colegial de España (2022). Código de Deontología Médica.'},
+  {k: 'beau', txt: 'Beauchamp, T. L. & Childress, J. F. Principios de ética biomédica. Barcelona: Masson (ed. española 1998).'},
+  {k: 'lopivi', txt: 'Ley Orgánica 8/2021, de 4 de junio, de protección integral a la infancia y la adolescencia frente a la violencia (deber de comunicación, arts. 15-16).'},
+  {k: 'lecrim', txt: 'Real Decreto de 14 de septiembre de 1882, Ley de Enjuiciamiento Criminal (arts. 262 y 355: deber de denuncia y parte de lesiones).'},
+  {k: 'lo1', txt: 'Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género.'},
+  {k: 'kestin', txt: 'Kestin, G. et al. (2025). AI tutoring outperforms in-class active learning. Scientific Reports, 15, 17458.', doi: '10.1038/s41598-025-97652-6'},
+  {k: 'roediger', txt: 'Roediger, H. L. & Karpicke, J. D. (2006). Test-enhanced learning. Psychological Science, 17, 249–255.', doi: '10.1111/j.1467-9280.2006.01693.x'},
+  {k: 'cepeda', txt: 'Cepeda, N. J. et al. (2006). Distributed practice in verbal recall tasks. Psychological Bulletin, 132, 354–380.', doi: '10.1037/0033-2909.132.3.354'},
+  {k: 'corbett', txt: 'Corbett, A. T. & Anderson, J. R. (1994). Knowledge tracing. User Modeling and User-Adapted Interaction, 4, 253–278.', doi: '10.1007/BF01099821'},
+  {k: 'hake', txt: 'Hake, R. R. (1998). Interactive-engagement versus traditional methods. American Journal of Physics, 66, 64–74.', doi: '10.1119/1.18809'}
+];
